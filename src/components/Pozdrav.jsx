@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 // Vrne pozdrav glede na uro (0–23).
-export function izberiPozdrav(ura) {
+function izberiPozdrav(ura) {
   if (ura < 12) {
     return 'Dobro jutro'
   } else if (ura < 18) {
