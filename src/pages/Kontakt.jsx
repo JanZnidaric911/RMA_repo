@@ -19,6 +19,15 @@ const centri = [
 ]
 
 function Kontakt() {
+  // Strežnika ni. Prej je obrazec poslal podatke na kontakt.html, ki se je znova naložil s
+  // praznim obrazcem; v React aplikaciji bi to vodilo na neobstoječo stran, zato ponovno
+  // nalaganje posnemamo: preprečimo pošiljanje in obrazec izpraznimo. Brskalnik pred tem
+  // preveri polja (required, type, pattern ...), zato se funkcija pokliče samo za veljaven obrazec.
+  function poslji(dogodek) {
+    dogodek.preventDefault()
+    dogodek.target.reset()
+  }
+
   return (
     <main id="vsebina" className="vsebnik vsebina">
       <title>Kontakt | Center ponovne uporabe (CPU)</title>
@@ -47,8 +56,8 @@ function Kontakt() {
           <h2>Pošlji nam sporočilo</h2>
           <p>Polja, označena z zvezdico (*), so obvezna.</p>
 
-          {/* Strežnika ni: action kaže na stran, ki bi jo v pravi rešitvi zamenjal strežniški skript. */}
-          <form className="obrazec" action="/kontakt" method="post">
+          {/* method="post": podatki ne smejo biti vidni v URL-ju; v pravi rešitvi bi jih obdelal strežniški skript */}
+          <form className="obrazec" method="post" onSubmit={poslji}>
             <fieldset>
               <legend>Tvoji podatki</legend>
               <div className="polje">
