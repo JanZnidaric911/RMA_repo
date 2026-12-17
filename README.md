@@ -1,23 +1,16 @@
-# Center ponovne uporabe (CPU) – spletna stran
+# React + Vite
 
-Šolski projekt pri predmetu RMA. Spletna stran predstavi [Center ponovne uporabe](https://www.cpu-reuse.com/), slovensko socialno podjetje, ki zbira še uporabne izdelke, jih obnovi in ponovno proda.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Strani
+Currently, two official plugins are available:
 
-| Datoteka | Vsebina |
-|---|---|
-| `index.html` | predstavitev, pozdrav z uro (JavaScript) |
-| `dejavnost.html` | kako deluje center, Repair Café, kartice terminov iz polja objektov (JavaScript) |
-| `informacije.html` | tabela centrov in delovnega časa, kalkulator prihranka (JavaScript) |
-| `kontakt.html` | kontaktni podatki in obrazec |
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Zgradba projekta
+## React Compiler
 
-- `css/` – skupni slog `style.css` in slog za vsako podstran
-- `js/` – `pozdrav.js`, `termini.js`, `kalkulator.js`
-- `slike/` – fotografije (Wikimedia Commons, CC BY-SA 4.0) in dekorativno ločilo
-- `proces.md` – potek dela pri vseh vajah
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Zagon
+## Expanding the Oxlint configuration
 
-Odpri `index.html` v brskalniku. Strežnik ni potreben.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
