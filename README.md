@@ -1,16 +1,36 @@
-# React + Vite
+# Center ponovne uporabe (CPU) – React aplikacija
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Šolski projekt pri predmetu RMA. Spletna stran predstavi [Center ponovne uporabe](https://www.cpu-reuse.com/), slovensko socialno podjetje, ki zbira še uporabne izdelke, jih obnovi in ponovno proda.
 
-Currently, two official plugins are available:
+Prvotna statična stran (HTML, CSS, JavaScript) je v vaji 6 preoblikovana v React aplikacijo, ustvarjeno z [Vite](https://vite.dev/).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Strani
 
-## React Compiler
+| Pot | Komponenta | Vsebina |
+|---|---|---|
+| `/` | `src/pages/Predstavitev.jsx` | predstavitev, pozdrav z uro |
+| `/dejavnost` | `src/pages/Dejavnost.jsx` | kako deluje center, Repair Café, kartice terminov |
+| `/informacije` | `src/pages/Informacije.jsx` | tabela centrov in delovnega časa, kalkulator prihranka |
+| `/kontakt` | `src/pages/Kontakt.jsx` | kontaktni podatki in obrazec |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Zgradba projekta
 
-## Expanding the Oxlint configuration
+- `src/components/` – `Glava`, `Noga`, `Postavitev`, `Pozdrav`, `TerminKartica`, `Kalkulator`
+- `src/pages/` – ena komponenta za vsako stran
+- `src/podatki/termini.js` – polje terminov popravljalnice
+- `src/css/` – skupni slog `style.css` in slog za vsako stran
+- `src/assets/slike/` – fotografije (Wikimedia Commons, CC BY-SA 4.0) in dekorativno ločilo
+- `proces.md` – potek dela pri vseh vajah
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Zagon
+
+Potreben je [Node.js](https://nodejs.org/).
+
+```bash
+npm install
+npm run dev
+```
+
+Aplikacija teče na naslovu, ki ga izpiše ukaz (privzeto <http://localhost:5173>).
+
+Drugi ukazi: `npm run build` (produkcijska različica v mapi `dist`), `npm run preview` (ogled te različice), `npm run lint` (preverjanje kode).
