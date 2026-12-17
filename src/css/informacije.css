@@ -113,17 +113,17 @@
     margin-bottom: var(--razmik-3);
 }
 
-.polje {
+.kalkulator .polje {
     display: flex;
     flex-direction: column;
     gap: var(--razmik-1);
 }
 
-.polje label {
+.kalkulator .polje label {
     font-weight: 600;
 }
 
-.polje input {
+.kalkulator .polje input {
     width: 100%;
     padding: var(--razmik-2) var(--razmik-3);
     border: 2px solid var(--barva-rob);
@@ -131,7 +131,7 @@
     font: inherit;
 }
 
-.polje input:focus {
+.kalkulator .polje input:focus {
     outline: 3px solid var(--barva-fokus);
     outline-offset: 1px;
     border-color: var(--barva-fokus);

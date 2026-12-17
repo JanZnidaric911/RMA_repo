@@ -1,23 +1,36 @@
-# Center ponovne uporabe (CPU) – spletna stran
+# Center ponovne uporabe (CPU) – React aplikacija
 
 Šolski projekt pri predmetu RMA. Spletna stran predstavi [Center ponovne uporabe](https://www.cpu-reuse.com/), slovensko socialno podjetje, ki zbira še uporabne izdelke, jih obnovi in ponovno proda.
 
+Prvotna statična stran (HTML, CSS, JavaScript) je v vaji 6 preoblikovana v React aplikacijo, ustvarjeno z [Vite](https://vite.dev/).
+
 ## Strani
 
-| Datoteka | Vsebina |
-|---|---|
-| `index.html` | predstavitev, pozdrav z uro (JavaScript) |
-| `dejavnost.html` | kako deluje center, Repair Café, kartice terminov iz polja objektov (JavaScript) |
-| `informacije.html` | tabela centrov in delovnega časa, kalkulator prihranka (JavaScript) |
-| `kontakt.html` | kontaktni podatki in obrazec |
+| Pot | Komponenta | Vsebina |
+|---|---|---|
+| `/` | `src/pages/Predstavitev.jsx` | predstavitev, pozdrav z uro |
+| `/dejavnost` | `src/pages/Dejavnost.jsx` | kako deluje center, Repair Café, kartice terminov |
+| `/informacije` | `src/pages/Informacije.jsx` | tabela centrov in delovnega časa, kalkulator prihranka |
+| `/kontakt` | `src/pages/Kontakt.jsx` | kontaktni podatki in obrazec |
 
 ## Zgradba projekta
 
-- `css/` – skupni slog `style.css` in slog za vsako podstran
-- `js/` – `pozdrav.js`, `termini.js`, `kalkulator.js`
-- `slike/` – fotografije (Wikimedia Commons, CC BY-SA 4.0) in dekorativno ločilo
+- `src/components/` – `Glava`, `Noga`, `Postavitev`, `Pozdrav`, `TerminKartica`, `Kalkulator`
+- `src/pages/` – ena komponenta za vsako stran
+- `src/podatki/termini.js` – polje terminov popravljalnice
+- `src/css/` – skupni slog `style.css` in slog za vsako stran
+- `src/assets/slike/` – fotografije (Wikimedia Commons, CC BY-SA 4.0) in dekorativno ločilo
 - `proces.md` – potek dela pri vseh vajah
 
 ## Zagon
 
-Odpri `index.html` v brskalniku. Strežnik ni potreben.
+Potreben je [Node.js](https://nodejs.org/).
+
+```bash
+npm install
+npm run dev
+```
+
+Aplikacija teče na naslovu, ki ga izpiše ukaz (privzeto <http://localhost:5173>).
+
+Drugi ukazi: `npm run build` (produkcijska različica v mapi `dist`), `npm run preview` (ogled te različice), `npm run lint` (preverjanje kode).

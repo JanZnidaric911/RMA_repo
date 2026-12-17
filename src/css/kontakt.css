@@ -33,18 +33,18 @@
 }
 
 /* ---------- posamezno polje: oznaka nad vnosom ---------- */
-.polje {
+.obrazec .polje {
     display: flex;
     flex-direction: column;
     gap: var(--razmik-1);
     margin-bottom: var(--razmik-3);
 }
 
-.polje:last-child {
+.obrazec .polje:last-child {
     margin-bottom: 0;
 }
 
-.polje label {
+.obrazec .polje label {
     font-weight: 600;
 }
 
@@ -120,7 +120,7 @@
     border-color: var(--barva-rob);
 }
 
-.gumb--sekundarni:hover {
+.obrazec .gumb--sekundarni:hover {
     background: var(--barva-rob);
 }
 

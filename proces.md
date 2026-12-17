@@ -185,3 +185,53 @@ V brskalniku sem preveril:
 - da se prikaže pet kartic, prva z napisom »Zasedeno«;
 - da kalkulator za 120 € in 35 € izpiše »Prihraniš 85,00 € (71 % cene novega izdelka).«;
 - da v konzoli ni napak in da se strani na širini 375 px ne pomikajo vodoravno.
+
+---
+
+# Vaja 6: preoblikovanje v React aplikacijo
+
+Delo je na veji `feature/refactor-to-react`; vsak korak je svoj commit.
+
+## Koraki
+
+1. **Nova veja:** `git checkout -b feature/refactor-to-react`.
+2. **Izbris stare kode in nova React aplikacija:** stare datoteke sem izbrisal z `git rm -r .`, novo aplikacijo pa ustvaril iz terminala z `npm create vite@latest . -- --template react`. Prvi commit vsebuje točno generirano kodo.
+3. **Odvisnosti:** `npm install` (doda `package-lock.json`) in `npm install react-router-dom` za usmerjanje med stranmi.
+4. **Slike in CSS:** slike so v `src/assets/slike`, CSS v `src/css`. Demo datoteke Vite sem odstranil.
+5. **Skupna postavitev:** komponente `Glava`, `Noga` in `Postavitev` nadomestijo HTML, ki se je ponavljal na vseh straneh.
+6. **Strani:** vsaka HTML-datoteka je postala komponenta v `src/pages` in svoja pot.
+7. **JavaScript:** vse tri skripte so postale React komponente.
+
+## Kaj je kje
+
+| Stara stran | Pot | Komponenta |
+|---|---|---|
+| `index.html` | `/` | `pages/Predstavitev.jsx` |
+| `dejavnost.html` | `/dejavnost` | `pages/Dejavnost.jsx` |
+| `informacije.html` | `/informacije` | `pages/Informacije.jsx` |
+| `kontakt.html` | `/kontakt` | `pages/Kontakt.jsx` |
+
+| Stara skripta | Komponenta | Kako deluje v Reactu |
+|---|---|---|
+| `js/pozdrav.js` | `components/Pozdrav.jsx` | čas je v stanju (`useState`), `setInterval` teče v `useEffect` in se ob odhodu s strani ustavi (`clearInterval`) |
+| `js/termini.js` | `components/TerminKartica.jsx`, `podatki/termini.js` | namesto `document.createElement` kartice izriše `termini.map(...)`; »Zasedeno« ali »Prosta mesta« izbere pogojni izris |
+| `js/kalkulator.js` | `components/Kalkulator.jsx` | vrednosti polj in rezultat so v stanju; `onSubmit` izračuna prihranek, `onReset` vse pobriše |
+
+## Pomembne odločitve
+
+- **Usmerjanje:** `react-router-dom` z `BrowserRouter`. `NavLink` trenutni strani sam doda `aria-current="page"`, zato oblikovanje menija ostane enako.
+- **Sidra:** pri prehodu med stranmi se brskalnik ne premakne sam, zato `Postavitev` po menjavi poti pomakne na `#sidro` (npr. `/informacije#enote`) ali na vrh strani.
+- **Naslov in opis strani:** React 19 elementa `<title>` in `<meta>` iz komponente prenese v `<head>`, zato ima vsaka stran še vedno svoj naslov in opis.
+- **CSS:** v React aplikaciji se naložijo vsi CSS-ji hkrati, prej pa je vsaka stran naložila samo svojega. Pravila, ki bi se zato prekrivala, sem omejil s predpono: `.kartice .kartica` (naslovnica), `.kalkulator .polje` (informacije) in `.obrazec .polje` (kontakt).
+- **Kontaktni obrazec:** prej je obrazec podatke poslal na `kontakt.html`, ki se je znova naložil s praznim obrazcem. V React aplikaciji bi to vrnilo napako 404, zato `onSubmit` pošiljanje prepreči in obrazec izprazni. Validacija v brskalniku deluje enako kot prej.
+
+## Preverjanje
+
+V brskalniku (`npm run dev`) sem preveril:
+- vse štiri strani, navigacijo in označeno trenutno stran;
+- povezavo »Poišči najbližji center«, ki odpre `/informacije` in se pomakne na tabelo;
+- pozdrav z uro, ki se posodablja vsako sekundo;
+- pet kartic terminov, prva z napisom »Zasedeno«;
+- kalkulator: 120 € in 35 € → »Prihraniš 85,00 € (71 % cene novega izdelka).«, opozorilo pri dražjem rabljenem izdelku, gumb »Počisti«;
+- kontaktni obrazec: neveljaven se ne odda, veljaven se izprazni;
+- da se strani pri širini 375 px ne pomikajo vodoravno in da `npm run lint` ter `npm run build` ne javita napak.
